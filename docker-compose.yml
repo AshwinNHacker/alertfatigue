@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  ml-engine:
+    build: ./ml-engine
+    ports:
+      - "5001:5001"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  transaction-gateway:
+    build: ./transaction-gateway
+    ports:
+      - "4000:4000"
+    environment:
+      - ML_ENGINE_HOST=ml-engine
+      - ML_ENGINE_PORT=5001
+    depends_on:
+      - ml-engine

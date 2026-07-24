@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AegisLedger — Fraud Analyst Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AegisLedger</h1>
+    <p class="subtitle">Real-time transaction risk dashboard</p>
+  </header>
+
+  <main>
+    <section class="panel" id="submit-panel">
+      <h2>Score a transaction</h2>
+      <form id="txn-form">
+        <label>Customer ID <input type="text" name="customer_id" value="cust-demo" required></label>
+        <label>Amount ($) <input type="number" name="amount" value="45.00" step="0.01" required></label>
+        <label>Country
+          <select name="country">
+            <option value="US">US</option><option value="GB">GB</option>
+            <option value="DE">DE</option><option value="IN">IN</option>
+            <option value="SG">SG</option><option value="NG">NG</option>
+            <option value="RU">RU</option><option value="BR">BR</option>
+          </select>
+        </label>
+        <label>Merchant category
+          <select name="merchant_category">
+            <option value="grocery">grocery</option>
+            <option value="electronics">electronics</option>
+            <option value="travel">travel</option>
+            <option value="gambling">gambling</option>
+            <option value="crypto_exchange">crypto_exchange</option>
+            <option value="cash_advance">cash_advance</option>
+            <option value="online_retail">online_retail</option>
+          </select>
+        </label>
+        <label>Hour of day (0-23) <input type="number" name="hour_of_day" value="13" min="0" max="23" required></label>
+        <label><input type="checkbox" name="is_new_device"> New device</label>
+        <label><input type="checkbox" name="is_new_beneficiary"> New beneficiary</label>
+        <label>Distance from home (km) <input type="number" name="distance_from_home_km" value="5" required></label>
+        <button type="submit">Score transaction</button>
+      </form>
+    </section>
+
+    <section class="panel" id="result-panel">
+      <h2>Decision</h2>
+      <div id="result">Submit a transaction to see its risk decision.</div>
+    </section>
+
+    <section class="panel" id="history-panel">
+      <h2>Recent scores (this session)</h2>
+      <table id="history-table">
+        <thead>
+          <tr><th>Customer</th><th>Amount</th><th>Decision</th><th>Score</th><th>Top reason</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Gateway: <code id="gateway-url">http://localhost:4000</code> — configure via the input below if running elsewhere.</p>
+    <input type="text" id="gateway-override" placeholder="Override gateway URL">
+  </footer>
+
+<script src="app.js"></script>
+</body>
+</html>

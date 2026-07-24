@@ -1,0 +1,16 @@
+{
+  "name": "aegisledger-transaction-gateway",
+  "version": "0.1.0",
+  "description": "Transaction ingestion gateway for AegisLedger — velocity rules, AML screening, and ML fraud-score orchestration. Zero external dependencies by design to minimize supply-chain attack surface in a banking-facing service.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run_tests.js"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}
